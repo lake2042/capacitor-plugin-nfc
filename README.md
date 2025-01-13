@@ -13,25 +13,68 @@ npx cap sync
 
 <docgen-index>
 
-* [`echo(...)`](#echo)
+* [`startReading()`](#startreading)
+* [`stopReading()`](#stopreading)
+* [`addListener('nfcTagRead', ...)`](#addlistenernfctagread-)
+* [Interfaces](#interfaces)
 
 </docgen-index>
 
 <docgen-api>
 <!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
 
-### echo(...)
+### startReading()
 
 ```typescript
-echo(options: { value: string; }) => Promise<{ value: string; }>
+startReading() => Promise<{ status: 'started'; }>
 ```
 
-| Param         | Type                            |
-| ------------- | ------------------------------- |
-| **`options`** | <code>{ value: string; }</code> |
+Start reading NFC tags.
 
-**Returns:** <code>Promise&lt;{ value: string; }&gt;</code>
+**Returns:** <code>Promise&lt;{ status: 'started'; }&gt;</code>
 
 --------------------
+
+
+### stopReading()
+
+```typescript
+stopReading() => Promise<{ status: 'stopped'; }>
+```
+
+Stop reading NFC tags.
+
+**Returns:** <code>Promise&lt;{ status: 'stopped'; }&gt;</code>
+
+--------------------
+
+
+### addListener('nfcTagRead', ...)
+
+```typescript
+addListener(eventName: 'nfcTagRead', listenerFunc: (tagData: { cardInfo: string; balance: string; }) => void) => Promise<PluginListenerHandle>
+```
+
+Listen for NFC tag data.
+This will emit tag data whenever an NFC tag is scanned.
+
+| Param              | Type                                                                      |
+| ------------------ | ------------------------------------------------------------------------- |
+| **`eventName`**    | <code>'nfcTagRead'</code>                                                 |
+| **`listenerFunc`** | <code>(tagData: { cardInfo: string; balance: string; }) =&gt; void</code> |
+
+**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+
+--------------------
+
+
+### Interfaces
+
+
+#### PluginListenerHandle
+
+| Prop         | Type                                      |
+| ------------ | ----------------------------------------- |
+| **`remove`** | <code>() =&gt; Promise&lt;void&gt;</code> |
 
 </docgen-api>
