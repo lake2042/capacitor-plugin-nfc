@@ -1,6 +1,6 @@
 # capacitor-plugin-nfc
 
-allthestreet nfc plugin
+Capacitor plugin to start/stop NFC tag reading and receive tag data (`cardInfo`, `balance`) via events on iOS and Android.
 
 ## Install
 
@@ -9,72 +9,56 @@ npm install capacitor-plugin-nfc
 npx cap sync
 ```
 
+## Usage
+
+```typescript
+import { NFC } from 'capacitor-plugin-nfc';
+
+// Listen for NFC tag data
+const handle = await NFC.addListener('nfcTagRead', (tagData) => {
+  console.log('cardInfo:', tagData.cardInfo);
+  console.log('balance:', tagData.balance);
+});
+
+// Start reading NFC tags
+await NFC.startReading();
+
+// Stop reading when you are done
+await NFC.stopReading();
+
+// Remove the listener
+await handle.remove();
+```
+
 ## API
-
-<docgen-index>
-
-* [`startReading()`](#startreading)
-* [`stopReading()`](#stopreading)
-* [`addListener('nfcTagRead', ...)`](#addlistenernfctagread-)
-* [Interfaces](#interfaces)
-
-</docgen-index>
-
-<docgen-api>
-<!--Update the source file JSDoc comments and rerun docgen to update the docs below-->
 
 ### startReading()
 
-```typescript
-startReading() => Promise<{ status: 'started'; }>
-```
-
 Start reading NFC tags.
 
-**Returns:** <code>Promise&lt;{ status: 'started'; }&gt;</code>
+**Returns:** `Promise<{ status: 'started' }>`
 
---------------------
-
+---
 
 ### stopReading()
 
-```typescript
-stopReading() => Promise<{ status: 'stopped'; }>
-```
-
 Stop reading NFC tags.
 
-**Returns:** <code>Promise&lt;{ status: 'stopped'; }&gt;</code>
+**Returns:** `Promise<{ status: 'stopped' }>`
 
---------------------
-
+---
 
 ### addListener('nfcTagRead', ...)
 
-```typescript
-addListener(eventName: 'nfcTagRead', listenerFunc: (tagData: { cardInfo: string; balance: string; }) => void) => Promise<PluginListenerHandle>
-```
+Listen for NFC tag data. This will emit tag data whenever an NFC tag is scanned.
 
-Listen for NFC tag data.
-This will emit tag data whenever an NFC tag is scanned.
+| Param | Type |
+| --- | --- |
+| **`eventName`** | `'nfcTagRead'` |
+| **`listenerFunc`** | `(tagData: { cardInfo: string; balance: string; }) => void` |
 
-| Param              | Type                                                                      |
-| ------------------ | ------------------------------------------------------------------------- |
-| **`eventName`**    | <code>'nfcTagRead'</code>                                                 |
-| **`listenerFunc`** | <code>(tagData: { cardInfo: string; balance: string; }) =&gt; void</code> |
+**Returns:** `Promise<PluginListenerHandle>`
 
-**Returns:** <code>Promise&lt;<a href="#pluginlistenerhandle">PluginListenerHandle</a>&gt;</code>
+## License
 
---------------------
-
-
-### Interfaces
-
-
-#### PluginListenerHandle
-
-| Prop         | Type                                      |
-| ------------ | ----------------------------------------- |
-| **`remove`** | <code>() =&gt; Promise&lt;void&gt;</code> |
-
-</docgen-api>
+MIT
